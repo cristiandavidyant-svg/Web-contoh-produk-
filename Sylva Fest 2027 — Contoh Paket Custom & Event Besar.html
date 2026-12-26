@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sylva Fest 2027 — Contoh Paket Custom &amp; Event Besar</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .hero-fest {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(168, 85, 247, 0.35), transparent 45%),
+        radial-gradient(circle at 82% 16%, rgba(251, 191, 36, 0.28), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.26), transparent 45%),
+        linear-gradient(155deg, #09061a 0%, #190d38 52%, #0c1f3d 100%);
+    }
+    @keyframes pulse-border { 0%, 100% { border-color: rgba(251, 191, 36, 0.4); } 50% { border-color: rgba(251, 191, 36, 0.9); } }
+    .pulse-border { animation: pulse-border 3s ease-in-out infinite; }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+  </style>
+</head>
+<body class="bg-[#09061a] text-white antialiased">
+  <!-- Demo Badge Strip -->
+  <div class="sticky top-0 z-40 bg-black/65 backdrop-blur-md border-b border-amber-300/25 px-4 py-2">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 text-[11px]">
+      <span class="font-bold text-amber-300 flex items-center gap-1.5">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Demo Paket Custom &amp; Event Besar (Rp500.000)
+      </span>
+      <a href="https://wa.me/6281254929990?text=Halo%20Ferdi%2C%20saya%20tertarik%20pesan%20Paket%20Custom%20%26%20Event%20Besar%20seperti%20demo%20event.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-amber-300 text-slate-950 font-extrabold hover:brightness-105">Pesan Paket</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero-fest px-4 py-14 sm:py-20 border-b border-white/10">
+    <div class="max-w-5xl mx-auto text-center">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-500/25 border border-purple-300/40 text-purple-200 text-xs font-bold uppercase tracking-wider mb-4">
+        <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-amber-300"></i> 28 Februari 2027 · Gedung Serbaguna
+      </span>
+      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight mb-3">
+        Sylva <span class="text-amber-300">Fest</span> 2027
+      </h1>
+      <p class="text-sm sm:text-base text-white/80 max-w-xl mx-auto leading-relaxed mb-8">
+        Malam puncak musik, pameran karya kreatif, bazar kuliner mahasiswa, dan pembagian doorprize seru. *(Contoh website event besar)*
+      </p>
+
+      <!-- Live Countdown -->
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto mb-8">
+        <div class="rounded-2xl bg-white/10 border border-white/15 py-3 px-2 backdrop-blur-sm">
+          <span id="cd-days" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 block">--</span>
+          <span class="text-[10px] uppercase tracking-wider text-white/65">Hari</span>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 py-3 px-2 backdrop-blur-sm">
+          <span id="cd-hours" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 block">--</span>
+          <span class="text-[10px] uppercase tracking-wider text-white/65">Jam</span>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 py-3 px-2 backdrop-blur-sm">
+          <span id="cd-mins" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 block">--</span>
+          <span class="text-[10px] uppercase tracking-wider text-white/65">Menit</span>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 py-3 px-2 backdrop-blur-sm">
+          <span id="cd-secs" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 block">--</span>
+          <span class="text-[10px] uppercase tracking-wider text-white/65">Detik</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#tiket" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-300 text-slate-950 font-extrabold text-sm hover:brightness-105 transition">
+          <i data-lucide="ticket" class="w-4 h-4"></i> Ambil Tiket Sekarang
+        </a>
+        <a href="#rundown" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/15 transition">
+          <i data-lucide="clock" class="w-4 h-4 text-amber-300"></i> Lihat Rundown
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12 space-y-14">
+    <!-- Funding Progress -->
+    <section class="rounded-2xl bg-white/5 border border-white/15 p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h2 class="font-display text-lg font-bold flex items-center gap-2"><i data-lucide="heart-handshake" class="w-5 h-5 text-amber-300"></i> Progres Dana Kegiatan</h2>
+        <span class="text-sm font-extrabold text-amber-300">Rp6.500.000 / Rp10.000.000 (65%)</span>
+      </div>
+      <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden mb-2">
+        <div class="h-full rounded-full bg-gradient-to-r from-purple-400 via-sky-400 to-amber-300" style="width: 65%;"></div>
+      </div>
+      <p class="text-xs text-white/65">Transparansi dukungan dana sponsor, penjualan tiket, dan donatur (bisa disambungkan otomatis ke Google Sheet).</p>
+    </section>
+
+    <!-- Rundown -->
+    <section id="rundown">
+      <h2 class="font-display text-2xl font-bold mb-5 text-center sm:text-left">Jadwal Acara (Rundown)</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <span class="text-xs font-bold text-amber-300">15.30 WITA</span>
+          <h3 class="font-bold mt-1">Open Gate &amp; Bazar</h3>
+          <p class="text-xs text-white/65 mt-1">Penukaran tiket, photobooth, dan stand kuliner.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <span class="text-xs font-bold text-amber-300">17.00 WITA</span>
+          <h3 class="font-bold mt-1">Pembukaan &amp; Talkshow</h3>
+          <p class="text-xs text-white/65 mt-1">Sesi inspiratif bareng kreator &amp; alumni.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <span class="text-xs font-bold text-amber-300">19.30 WITA</span>
+          <h3 class="font-bold mt-1">Live Music &amp; Band</h3>
+          <p class="text-xs text-white/65 mt-1">Penampilan spesial akustik dan bintang tamu.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <span class="text-xs font-bold text-amber-300">21.30 WITA</span>
+          <h3 class="font-bold mt-1">Doorprize &amp; Closing</h3>
+          <p class="text-xs text-white/65 mt-1">Undian hadiah utama dan foto bersama.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tickets -->
+    <section id="tiket">
+      <h2 class="font-display text-2xl font-bold mb-5 text-center sm:text-left">Pilihan Tiket Masuk</h2>
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-white/5 border border-white/15 p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Presale</span>
+            <h3 class="font-bold text-lg mt-1">Reguler</h3>
+            <p class="font-display text-3xl font-bold text-amber-300 my-2">Rp25.000</p>
+            <ul class="text-xs text-white/75 space-y-1.5 mb-5">
+              <li>• Akses semua panggung &amp; bazar</li>
+              <li>• Kupon undian doorprize</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/6281254929990?text=Halo%2C%20saya%20mau%20pesan%20tiket%20Reguler%20Sylva%20Fest" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-center text-xs font-bold">Pesan Tiket</a>
+        </div>
+        <div class="rounded-2xl bg-gradient-to-b from-purple-900/50 to-slate-900/80 border-2 pulse-border p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Terlaris</span>
+            <h3 class="font-bold text-lg mt-1">VIP Pass</h3>
+            <p class="font-display text-3xl font-bold text-amber-300 my-2">Rp50.000</p>
+            <ul class="text-xs text-white/80 space-y-1.5 mb-5">
+              <li>• Barisan depan panggung utama</li>
+              <li>• Minuman + gelang edisi terbatas</li>
+              <li>• 2x kupon doorprize</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/6281254929990?text=Halo%2C%20saya%20mau%20pesan%20tiket%20VIP%20Sylva%20Fest" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-amber-300 text-slate-950 text-center text-xs font-extrabold hover:brightness-105">Pesan VIP</a>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/15 p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Rombongan</span>
+            <h3 class="font-bold text-lg mt-1">Bundle 4 Orang</h3>
+            <p class="font-display text-3xl font-bold text-amber-300 my-2">Rp85.000</p>
+            <ul class="text-xs text-white/75 space-y-1.5 mb-5">
+              <li>• 4 tiket reguler hemat Rp15.000</li>
+              <li>• Gratis cetak 1 foto photobooth</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/6281254929990?text=Halo%2C%20saya%20mau%20pesan%20Bundle%204%20Orang%20Sylva%20Fest" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-center text-xs font-bold">Pesan Bundle</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-3">
+      <h2 class="font-display text-2xl font-bold mb-4">FAQ Acara</h2>
+      <div class="rounded-2xl bg-white/5 border border-white/15 overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between text-left text-sm font-bold">
+          <span>Apakah terbuka untuk umum?</span><i data-lucide="chevron-down" class="w-4 h-4 text-amber-300 transition-transform"></i>
+        </button>
+        <div class="faq-body px-5 text-xs text-white/75"><p class="pb-4">Ya, mahasiswa maupun masyarakat umum boleh hadir dengan menunjukkan bukti tiket.</p></div>
+      </div>
+      <div class="rounded-2xl bg-white/5 border border-white/15 overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between text-left text-sm font-bold">
+          <span>Bagaimana cara menukar tiket?</span><i data-lucide="chevron-down" class="w-4 h-4 text-amber-300 transition-transform"></i>
+        </button>
+        <div class="faq-body px-5 text-xs text-white/75"><p class="pb-4">Cukup tunjukkan bukti chat konfirmasi WhatsApp di meja registrasi saat hari H.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-white/50">
+    Contoh demo <strong class="text-amber-300">Paket Custom &amp; Event Besar</strong> oleh Ferdi Web Studio
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      // Live countdown timer to target date
+      const target = new Date('2027-02-28T15:30:00+08:00').getTime();
+      const pad = n => String(Math.max(0, n)).padStart(2, '0');
+      const tick = () => {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById('cd-days').textContent = pad(Math.floor(diff / 86400000));
+        document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        document.getElementById('cd-mins').textContent = pad(Math.floor((diff % 3600000) / 60000));
+        document.getElementById('cd-secs').textContent = pad(Math.floor((diff % 60000) / 1000));
+      };
+      tick();
+      setInterval(tick, 1000);
+
+      document.querySelectorAll('.faq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const open = body.style.maxHeight && body.style.maxHeight !== '0px';
+          body.style.maxHeight = open ? '0px' : body.scrollHeight + 'px';
+          btn.querySelector('i').style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

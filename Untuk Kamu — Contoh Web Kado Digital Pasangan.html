@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Kamu — Contoh Web Kado Digital Pasangan</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+    .bg-romantic {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(251, 113, 133, 0.30), transparent 44%),
+        radial-gradient(circle at 82% 20%, rgba(253, 186, 116, 0.25), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(192, 132, 252, 0.25), transparent 46%),
+        linear-gradient(160deg, #1d0c1f 0%, #2d132f 52%, #19132e 100%);
+    }
+    @keyframes petal-fall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translate3d(var(--dx, -60px), 110vh, 0) rotate(320deg); opacity: 0; }
+    }
+    .love-petal {
+      position: fixed; top: -20px; pointer-events: none; z-index: 1;
+      animation: petal-fall var(--dur, 10s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes heartbeat { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.12); } 50% { transform: scale(1); } 75% { transform: scale(1.08); } }
+    .heartbeat { animation: heartbeat 1.8s ease-in-out infinite; }
+    @keyframes letter-open { from { opacity: 0; transform: translateY(16px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .letter-open { animation: letter-open 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes pop-burst { 0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; } }
+    .pop-burst { position: fixed; pointer-events: none; z-index: 50; animation: pop-burst 0.7s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-romantic min-h-screen text-white antialiased overflow-x-hidden pb-16">
+  <div id="petal-layer" aria-hidden="true"></div>
+
+  <!-- Demo Badge Strip -->
+  <div class="sticky top-0 z-30 bg-black/50 backdrop-blur-md border-b border-rose-300/25 px-4 py-2">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2 text-[11px]">
+      <span class="font-bold text-rose-200 flex items-center gap-1.5">
+        <i data-lucide="heart" class="w-3.5 h-3.5 fill-rose-400 text-rose-400"></i> Demo Kado Digital (Rp65.000)
+      </span>
+      <a href="https://wa.me/6281254929990?text=Halo%20Ferdi%2C%20saya%20mau%20pesan%20Web%20Kado%20Digital%20Pasangan%20seperti%20demo%20kado.html" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-rose-400 text-rose-950 font-extrabold hover:brightness-105">Pesan Paket</a>
+    </div>
+  </div>
+
+  <main class="relative z-10 max-w-lg mx-auto px-4 pt-8 space-y-6">
+    <!-- Hero -->
+    <section class="text-center">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-400/20 border border-rose-300/35 text-rose-200 text-xs font-semibold mb-3">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Special Gift · Contoh Anniversary
+      </div>
+      <h1 class="font-hand text-5xl sm:text-6xl font-bold text-rose-200 leading-none mb-2">Happy Anniversary!</h1>
+      <p class="text-sm text-white/80 leading-relaxed">Halaman kecil penuh kenangan manis khusus buat kamu. Klik amplop di bawah buat buka pesan rahasianya ya.</p>
+    </section>
+
+    <!-- Day Counter -->
+    <section class="rounded-2xl bg-white/10 border border-white/15 p-4 text-center backdrop-blur-sm">
+      <p class="text-[11px] uppercase tracking-widest text-rose-200 font-bold mb-1">Sudah Bersama Selama</p>
+      <p class="text-3xl font-extrabold text-amber-200"><span id="days-together">365</span> Hari</p>
+      <p class="text-[11px] text-white/60 mt-0.5">Sejak 26 Desember 2025 · *(bisa diubah tanggalnya)*</p>
+    </section>
+
+    <!-- Interactive Secret Letter Envelope -->
+    <section class="text-center">
+      <button type="button" id="btn-envelope" class="w-full rounded-2xl bg-gradient-to-br from-rose-500/30 to-amber-400/20 border-2 border-rose-300/50 p-6 hover:scale-[1.02] transition-transform shadow-xl cursor-pointer">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-400 text-rose-950 flex items-center justify-center mb-3 shadow-lg heartbeat">
+          <i data-lucide="mail-open" class="w-8 h-8"></i>
+        </div>
+        <p class="font-bold text-base text-white">Ketuk untuk Buka Surat Rahasia</p>
+        <p class="text-xs text-rose-200/85 mt-1">Ada pesan manis di dalamnya</p>
+      </button>
+
+      <div id="secret-letter" class="hidden mt-4 rounded-2xl bg-[#fff7f0] text-slate-800 p-6 text-left shadow-2xl border-2 border-rose-200 letter-open">
+        <p class="font-hand text-3xl text-rose-600 font-bold mb-2">Hai, Sayang...</p>
+        <p class="text-sm leading-relaxed text-slate-700 mb-3">
+          Terima kasih sudah selalu sabar, jadi tempat cerita paling nyaman, dan bikin hari-hari biasa terasa jauh lebih seru. Semoga kita bisa terus tumbuh bareng dan kumpulin lebih banyak kenangan lagi ke depannya.
+        </p>
+        <p class="font-hand text-2xl text-rose-500 font-bold text-right">— Dari Aku (Contoh Teks)</p>
+      </div>
+    </section>
+
+    <!-- Polaroid Memories (clean gradient illustrations) -->
+    <section>
+      <h2 class="text-xs font-bold uppercase tracking-widest text-rose-200 mb-3 text-center">Momen Favorit Kita</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white p-2 rounded-xl text-slate-800 shadow-lg -rotate-2">
+          <div class="aspect-square rounded-lg bg-gradient-to-br from-rose-200 to-amber-100 flex items-center justify-center">
+            <i data-lucide="camera" class="w-8 h-8 text-rose-500"></i>
+          </div>
+          <p class="font-hand text-lg text-center mt-1.5 font-bold">Foto Pertama</p>
+        </div>
+        <div class="bg-white p-2 rounded-xl text-slate-800 shadow-lg rotate-2">
+          <div class="aspect-square rounded-lg bg-gradient-to-br from-purple-200 to-rose-100 flex items-center justify-center">
+            <i data-lucide="music" class="w-8 h-8 text-purple-500"></i>
+          </div>
+          <p class="font-hand text-lg text-center mt-1.5 font-bold">Lagu Favorit</p>
+        </div>
+      </div>
+      <p class="text-[11px] text-center text-white/55 mt-2">*(Foto asli &amp; lagu bisa diganti sesuai keinginan pembeli)*</p>
+    </section>
+
+    <!-- Playful Question with Runaway "Nggak" Button -->
+    <section class="rounded-2xl bg-white/10 border border-rose-300/30 p-5 text-center space-y-4">
+      <h2 class="font-bold text-base sm:text-lg">Mau nggak jalan bareng lagi weekend ini?</h2>
+      <div class="relative flex items-center justify-center gap-3 min-h-[52px]">
+        <button type="button" id="btn-yes" class="px-6 py-2.5 rounded-full bg-rose-400 text-rose-950 font-extrabold text-sm hover:scale-105 transition shadow-lg">Iya Mau!</button>
+        <button type="button" id="btn-no" class="px-5 py-2.5 rounded-full bg-white/15 border border-white/25 text-white text-sm font-semibold transition-all duration-150">Nggak</button>
+      </div>
+      <p id="answer-text" class="hidden text-sm font-bold text-amber-200"></p>
+    </section>
+
+    <footer class="text-center text-[11px] text-white/45 pt-2">
+      Contoh demo <strong class="text-rose-300">Web Kado Digital Pasangan</strong> oleh Ferdi Web Studio
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Calculate days together from sample start date
+      const start = new Date('2025-12-26T00:00:00+08:00').getTime();
+      const days = Math.max(1, Math.floor((Date.now() - start) / 86400000));
+      document.getElementById('days-together').textContent = days.toLocaleString('id-ID');
+
+      // Soft floating petals / hearts
+      const layer = document.getElementById('petal-layer');
+      const colors = ['#FDA4AF', '#FDE68A', '#FBCFE8', '#DDD6FE'];
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('span');
+        p.className = 'love-petal';
+        const sz = 8 + Math.random() * 8;
+        p.style.width = sz + 'px';
+        p.style.height = (sz * 1.15) + 'px';
+        p.style.left = (Math.random() * 100) + '%';
+        p.style.borderRadius = '80% 15% 80% 15%';
+        p.style.background = colors[i % colors.length];
+        p.style.setProperty('--dur', (8 + Math.random() * 8).toFixed(2) + 's');
+        p.style.setProperty('--delay', (-Math.random() * 10).toFixed(2) + 's');
+        p.style.setProperty('--dx', (-80 + Math.random() * 60).toFixed(0) + 'px');
+        layer.appendChild(p);
+      }
+
+      // Secret envelope toggle
+      const btnEnv = document.getElementById('btn-envelope');
+      const letter = document.getElementById('secret-letter');
+      btnEnv.addEventListener('click', () => {
+        letter.classList.toggle('hidden');
+      });
+
+      // Playful runaway "Nggak" button
+      const btnNo = document.getElementById('btn-no');
+      const btnYes = document.getElementById('btn-yes');
+      const ans = document.getElementById('answer-text');
+      const dodgeMsgs = ['Eits, nggak kena!', 'Yakin nih nggak mau?', 'Coba pencet yang sebelah!', 'Salah tombol kayaknya~'];
+      let dIdx = 0;
+      const dodge = () => {
+        const dx = Math.round((Math.random() - 0.5) * 140);
+        const dy = Math.round((Math.random() - 0.5) * 60);
+        btnNo.style.transform = `translate(${dx}px, ${dy}px)`;
+        ans.textContent = dodgeMsgs[dIdx % dodgeMsgs.length];
+        ans.classList.remove('hidden');
+        dIdx++;
+      };
+      btnNo.addEventListener('mouseenter', dodge);
+      btnNo.addEventListener('click', dodge);
+
+      btnYes.addEventListener('click', () => {
+        ans.textContent = 'Yeay! Ditunggu ya nanti kita jalan bareng!';
+        ans.classList.remove('hidden');
+        btnNo.style.transform = 'translate(0, 0)';
+        const r = btnYes.getBoundingClientRect();
+        for (let i = 0; i < 6; i++) {
+          const b = document.createElement('span');
+          b.className = 'pop-burst text-2xl';
+          b.textContent = i % 2 === 0 ? '★' : '♥';
+          b.style.color = i % 2 === 0 ? '#FDE68A' : '#FDA4AF';
+          b.style.left = (r.left + r.width / 2 + (Math.random() - 0.5) * 120) + 'px';
+          b.style.top = (r.top + r.height / 2 + (Math.random() - 0.5) * 60) + 'px';
+          document.body.appendChild(b);
+          setTimeout(() => b.remove(), 750);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
